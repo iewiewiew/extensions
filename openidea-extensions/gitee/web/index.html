@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Gitee</title>
+<link rel="stylesheet" href="style.css">
+<section id="setup" hidden aria-labelledby="setup-heading">
+  <h2 id="setup-heading"><img src="icons/gitee.png" width="24" height="24" alt="">连接 Gitee</h2>
+  <p>1. 登录 Gitee，创建并复制私人令牌。</p>
+  <button id="token-link" title="https://gitee.com/profile/personal_access_tokens">获取私人令牌 ↗</button>
+  <p>2. 在 OpenIDEA 中打开 <strong>设置 → 插件 → Gitee</strong>，将令牌粘贴到「私人令牌」并保存。</p>
+  <button id="open-settings" class="primary" title="设置 → 插件 → Gitee">打开设置</button>
+  <button id="token-check" class="secondary">已填写，继续</button>
+  <div id="setup-status" role="status"></div>
+</section>
+<section id="list" hidden>
+<header class="controls">
+  <div class="actions">
+    <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M13 14H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9v12M2 12a2 2 0 0 1 2-2h9M5 5h4"/></svg><button id="pick" aria-haspopup="dialog">当前仓库</button>
+    <dialog id="picker" aria-label="切换仓库">
+      <h2>切换仓库</h2>
+      <input id="search" type="search" placeholder="搜索已加载的仓库" aria-label="搜索仓库">
+      <div id="repository-status" role="status"></div>
+      <div id="repository-select" aria-label="切换 Gitee 仓库"></div>
+      <div class="actions"><button id="more-repositories" hidden>更多仓库</button><button id="cancel-pick" class="secondary">关闭</button></div>
+    </dialog>
+  </div>
+  <nav class="tabs" aria-label="Gitee 资源">
+    <button id="pulls" type="button" aria-current="true"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="4" cy="3" r="2"/><circle cx="4" cy="13" r="2"/><circle cx="12" cy="13" r="2"/><path d="M4 5v6M12 11V6q0-3-3-3M10 1 8 3l2 2"/></svg>PR</button>
+    <button id="issues" type="button" aria-current="false"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="1"/></svg>Issue</button>
+    <button id="refs" type="button" aria-current="false">分支</button>
+    <button id="bell" title="账号未读通知" aria-label="账号未读通知" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 7a5 5 0 0 1 10 0v2l1.5 3h-13L3 9ZM6.5 14q1.5 1.5 3 0M8 1v1"/></svg><span id="unread" hidden></span></button>
+    <button id="create-item" title="新建 PR" aria-label="新建 PR" disabled><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h12M8 2v12"/></svg></button>
+    <button id="refresh" title="刷新" aria-label="刷新"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M14 6a6 6 0 1 0 0 5M14 2v4h-4"/></svg></button>
+  </nav>
+  <label class="find"><svg aria-hidden="true" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5"/><path d="m11 11 3 3"/></svg><input id="query" type="search" placeholder="搜索标题、编号或作者" aria-label="搜索标题、编号或作者" title="即时筛选本页，回车从首页查找" /></label>
+  <div class="actions filters">
+    <select id="ref-kind" aria-label="分支或标签" hidden>
+      <option value="branches">分支</option><option value="tags">标签</option>
+    </select>
+    <span id="ref-info" class="detail" hidden></span>
+    <select id="filter" aria-label="筛选 PR">
+      <option value="all">全部</option>
+      <option value="authored">我发起的</option>
+      <option value="review">指派我审查</option>
+      <option value="my-tests" selected>指派我测试</option>
+    </select>
+    <select id="issue-filter" aria-label="筛选 Issue" hidden>
+      <option value="all">全部</option>
+      <option value="created" selected>我创建的</option>
+      <option value="participated">我参与的</option>
+      <option value="assigned">我负责的</option>
+    </select>
+    <select id="state" aria-label="PR 状态">
+      <option value="all">全部状态</option><option value="open" selected>开启中</option>
+      <option value="merged">已合并</option><option value="closed">已关闭</option>
+    </select>
+    <select id="issue-state" aria-label="Issue 状态" hidden>
+      <option value="all">全部状态</option><option value="open">开启中</option>
+      <option value="progressing">进行中</option><option value="closed">已关闭</option>
+      <option value="rejected">已拒绝</option>
+    </select>
+  </div>
+  <div id="sync-bar" class="actions" hidden>
+    <span id="local-branch"></span>
+    <button id="pull" title="从同名远端分支快进拉取">↓ Pull</button>
+    <button id="push" title="推送至同名远端分支">↑ Push</button>
+  </div>
+  <div id="sync-status" role="status" hidden></div>
+</header>
+<div id="content">
+  <div id="status" role="status"></div>
+  <button id="reset" hidden>查看全部</button>
+  <main id="rows" aria-label="PR 列表"></main>
+</div>
+<footer hidden>
+    <button id="previous" aria-label="上一页" type="button" disabled>‹</button>
+    <span id="page"></span>
+    <button id="next" aria-label="下一页" type="button" disabled>›</button>
+</footer>
+</section>
+<template id="row-actions">
+  <div class="row-actions">
+    <button class="open-link" title="在 Gitee 打开"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M4 4h8v8"/></svg></button>
+    <button class="edit-item" title="编辑"><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke-width="2" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7M18.5 1.5a2.12 2.12 0 0 1 3 3L11 15l-4 1 1-4Z"/></svg></button>
+  </div>
+</template>
+<div id="menu" hidden></div>
+<section id="preview" hidden>
+  <nav><button id="back">‹ 返回</button><button id="browser">在 Gitee 打开 ↗</button></nav>
+  <div id="summary"><h2></h2><div id="summary-meta"></div><div id="description"></div></div>
+  <div id="files"><h3>变更文件</h3><div id="changes" role="status"></div></div>
+</section>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="editor-form">
+    <h2 id="editor-title"></h2>
+    <p id="editor-target"></p>
+    <div id="editor-fields"></div>
+    <p id="editor-hint" class="detail"></p>
+    <p id="editor-error" role="status"></p>
+    <div class="actions">
+      <button id="editor-save" class="primary" type="submit">保存</button>
+      <button id="editor-close" class="secondary" type="button">取消</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="inbox" aria-labelledby="notice-title">
+  <nav>
+    <h2 id="notice-title">未读通知</h2>
+    <span id="notice-count" hidden></span>
+    <button id="notice-refresh" title="刷新通知" aria-label="刷新通知"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M14 6a6 6 0 1 0 0 5M14 2v4h-4"/></svg></button>
+    <button id="notice-close" title="关闭通知" aria-label="关闭通知"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+  </nav>
+  <div class="actions filters" id="notice-filters">
+    <select id="notice-scope" aria-label="通知范围"><option value="all">全部通知</option><option value="related">与我相关</option></select>
+    <select id="notice-period" aria-label="通知时间"><option value="recent">近 30 天</option><option value="history">历史通知</option></select>
+  </div>
+  <div id="notice-status" role="status"></div>
+  <div id="notices"></div>
+  <div id="notice-pages" class="actions" hidden>
+    <button id="notice-prev" aria-label="上一页通知">‹</button>
+    <span id="notice-page"></span>
+    <button id="notice-next" aria-label="下一页通知">›</button>
+  </div>
+  <label><input id="quiet" type="checkbox">本次会话免打扰</label>
+</dialog>
+<script src="app.js"></script>
+<script src="refs.js"></script>
+<script src="editor.js"></script>
+<script src="preview.js"></script>
+<script src="notifications.js"></script>
+</html>

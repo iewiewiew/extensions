@@ -1,0 +1,12 @@
+# 股市行情：Host 半的行与配置。
+# 自选股与刷新间隔属于本机用户态，存在 $DSH_HOME/stock-market/watchlist.json，不写这份 profile patch。
+- insert:
+    - id: stock-market
+      name: dsh-stock-market
+      config:
+        maxItems: 20
+        # 端点覆盖（一般不用改；接口换了或自建代理时在这里指）
+        # quoteBase: https://push2.eastmoney.com
+        # suggestBase: https://searchapi.eastmoney.com
+        # suggestToken: D43BF722C8E33BDC906FB84D85E326E8
+        # watchlistPath: /custom/path/watchlist.json

@@ -1,0 +1,37 @@
+id = "iewiewiew.markdown-to-image"
+name = "Markdown 长图"
+version = "0.0.2"
+description = "将 Markdown 和 HTML 导出为 PNG、JPEG 长图或 PDF。"
+authors = ["iewiewiew"]
+license = "MIT"
+homepage = "https://github.com/iewiewiew/extensions/blob/master/openidea-extensions/markdown-to-image/README.md"
+change-notes = "0.0.2 — 支持同时选择 PNG、JPEG 和 PDF 导出。"
+categories = ["tools"]
+icon = "icon.svg"
+icon-dark = "icon_dark.svg"
+engines.openidea = "^1.18"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read", "ide.commands"]
+
+[[contributes.commands]]
+id = "export"
+title = "导出"
+icon = "menu-no-icon.svg"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "export"
+when = "editorPath && (editorLangId == markdown || editorLangId == html)"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "export"
+
+[[contributes.dialogs]]
+id = "long-image"
+title = "导出"
+width = 360
+height = 200
+web = "web/index.html"

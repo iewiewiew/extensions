@@ -1,0 +1,41 @@
+{
+  "format": "stock-market-watchlist",
+  "version": 1,
+  "exportedAt": "2026-11-08T10:30:00.000Z",
+  "watchlist": [
+    {
+      "marketType": "CN",
+      "symbol": "000001",
+      "name": "上证指数",
+      "label": "UP",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "CN",
+      "symbol": "000582",
+      "name": "北部湾港",
+      "label": "北部",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "HK",
+      "symbol": "00700",
+      "name": "腾讯控股",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "US",
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "PM",
+      "symbol": "AU9999",
+      "name": "沪金99",
+      "label": "沪金",
+      "showAmplitude": false
+    }
+  ]
+}
+

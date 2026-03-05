@@ -1,0 +1,61 @@
+{
+  "format": "stock-market-watchlist",
+  "version": 1,
+  "exportedAt": "2026-11-08T07:48:06.403Z",
+  "watchlist": [
+    {
+      "marketType": "CN",
+      "symbol": "000001",
+      "name": "上证指数",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "PM",
+      "symbol": "XAU",
+      "name": "国际金价",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "HK",
+      "symbol": "01810",
+      "name": "小米集团",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "CN",
+      "symbol": "600487",
+      "name": "亨通光电",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "CN",
+      "symbol": "000582",
+      "name": "北部湾港",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "CN",
+      "symbol": "513970",
+      "name": "恒生消费ETF景顺",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "CN",
+      "symbol": "520600",
+      "name": "港股通汽车ETF广发",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "CN",
+      "symbol": "159329",
+      "name": "沙特ETF",
+      "showAmplitude": false
+    },
+    {
+      "marketType": "CN",
+      "symbol": "513330",
+      "name": "恒生互联网ETF华夏",
+      "showAmplitude": false
+    }
+  ]
+}

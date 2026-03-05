@@ -1,0 +1,175 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 280px;
+  font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: #134e4a;
+  background: #fff;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 819 / 1024;
+  overflow: hidden;
+  background: #fff;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+.photo.is-fading {
+  opacity: 0;
+}
+
+.photo-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.photo-frame:hover .photo-nav {
+  opacity: 1;
+}
+
+.photo-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  background: none;
+  box-shadow: none;
+  pointer-events: auto;
+}
+
+.photo-nav-prev {
+  left: 4px;
+}
+
+.photo-nav-next {
+  right: 4px;
+}
+
+.photo-nav-btn:hover,
+.photo-nav-btn:focus,
+.photo-nav-btn:active {
+  color: #fff;
+  background: none;
+  outline: none;
+}
+
+.photo-index {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 22px 10px 8px;
+  text-align: center;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+}
+
+.quote {
+  margin: 0;
+  padding: 0;
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.quote.fade-in {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  padding: 6px 10px 7px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.site-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1.25;
+}
+
+.site-info-label {
+  flex-shrink: 0;
+  min-width: 48px;
+  text-align: right;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #64748b;
+}
+
+.site-info a,
+.site-info-value {
+  font-size: 9px;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+.site-info a {
+  text-decoration: none;
+}
+
+.site-info a:hover {
+  color: #64748b;
+  text-decoration: underline;
+}

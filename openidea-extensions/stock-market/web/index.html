@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>自选行情</title>
+    <link rel="stylesheet" href="style.css?v=7" />
+  </head>
+  <body>
+    <header class="bar">
+      <h1>自选行情</h1>
+      <span class="state" id="state">加载中…</span>
+      <span class="tools">
+        <button type="button" id="refresh" title="立即刷新">刷新</button>
+        <button type="button" id="remove" title="删除选中行">删除</button>
+        <button type="button" id="import" title="导入 JSON">导入</button>
+        <button type="button" id="export" title="导出 JSON">导出</button>
+        <button type="button" id="pm-unit" title="贵金属单位切换" hidden>元/克</button>
+      </span>
+    </header>
+
+    <div class="search">
+      <input id="query" type="text" autocomplete="off" spellcheck="false"
+             placeholder="代码 / 中文名 / 拼音，如 600519、茅台、gzmt、00700、AAPL、XAU" />
+      <button type="button" id="search">搜索</button>
+    </div>
+    <div class="results" id="results" hidden></div>
+
+    <table aria-label="自选股行情">
+      <thead>
+        <tr>
+          <th scope="col">名称 / 代码</th>
+          <th scope="col" data-sort="price">现价</th>
+          <th scope="col" data-sort="pct">涨跌幅</th>
+          <th scope="col">涨跌额</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <div class="empty" id="empty">
+      <strong>还没有自选股</strong>
+      用上面的搜索框添加，或点「导入」读取其它三端导出的 JSON。
+    </div>
+
+    <section class="chart" id="chart-pane" hidden>
+      <div class="chart-bar">
+        <span id="chart-title">—</span>
+        <span class="chart-tabs">
+          <button type="button" class="tab" data-kind="minute">分时</button>
+          <button type="button" class="tab" data-kind="day">日K</button>
+          <button type="button" class="tab" data-kind="week">周K</button>
+          <button type="button" class="tab" data-kind="month">月K</button>
+        </span>
+        <button type="button" id="chart-close" title="收起图表">×</button>
+      </div>
+      <div class="chart-box">
+        <svg id="chart" preserveAspectRatio="none"></svg>
+        <div class="chart-tip" id="chart-tip" hidden></div>
+      </div>
+    </section>
+
+    <div class="row-tip" id="row-tip" hidden></div>
+
+    <footer>
+      <span id="trading">—</span>
+      <span>来源：新浪财经</span>
+    </footer>
+
+    <script src="app.js?v=7"></script>
+  </body>
+</html>

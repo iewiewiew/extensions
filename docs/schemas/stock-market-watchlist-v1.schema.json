@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["format", "version", "watchlist"],
+  "properties": {
+    "format": {"const": "stock-market-watchlist"},
+    "version": {"const": 1},
+    "exportedAt": {"type": "string", "format": "date-time"},
+    "watchlist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["marketType", "symbol"],
+        "properties": {
+          "marketType": {"enum": ["CN", "HK", "US", "PM"]},
+          "symbol": {"type": "string", "minLength": 1},
+          "name": {"type": "string"},
+          "label": {"type": "string"},
+          "showAmplitude": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}

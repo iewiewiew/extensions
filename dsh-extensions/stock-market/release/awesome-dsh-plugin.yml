@@ -1,0 +1,8 @@
+url: https://github.com/iewiewiew/extensions/tree/master/dsh-extensions/stock-market
+name: iewiewiew/extensions#stock-market
+category: tools
+icon: https://raw.githubusercontent.com/iewiewiew/extensions/master/dsh-extensions/stock-market/assets/icon-180.png
+tarball: https://github.com/iewiewiew/extensions/releases/download/dsh-stock-market-v0.0.1/dsh-stock-market-0.0.1.tgz
+description:
+  en: Watch A-share, Hong Kong, US and precious-metals watchlists in the DeepSeek Harness right sidebar, with hover quote details and stock_quote and stock_watchlist tools for the agent.
+  zh: 在 DeepSeek Harness 右侧栏盯 A 股、港股、美股与贵金属自选，行上悬停可看报价详情，并向 Agent 提供 stock_quote 与 stock_watchlist 两个工具。

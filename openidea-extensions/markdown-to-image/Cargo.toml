@@ -1,0 +1,23 @@
+[package]
+name = "openidea-markdown-to-image"
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+description = "Markdown long image plugin for OpenIDEA"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+path = "src/lib.rs"
+
+[dependencies]
+openidea-plugin = { git = "https://github.com/l0ng-ai/openidea", tag = "v0.1.55" }
+serde_json = "1"
+pulldown-cmark = "0.13"
+flate2 = "1"
+base64 = "0.22"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+panic = "abort"

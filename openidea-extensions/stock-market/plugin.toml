@@ -1,0 +1,65 @@
+id = "iewiewiew.stock-market"
+name = "股市行情"
+version = "0.0.1"
+description = "在 OpenIDEA 里查看 A 股、港股、美股与贵金属自选行情：右侧行情窗、状态栏摘要；自选股与 Chrome / VSCode / IDEA 三端 JSON 互导。"
+authors = ["iewiewiew"]
+license = "MIT"
+homepage = "https://github.com/iewiewiew/extensions/blob/master/openidea-extensions/stock-market/README.md"
+change-notes = "0.0.1 — 首个公开版本：右侧行情窗（名称/代码合并、现价按涨跌着色、悬停看最高/最低/昨收/今开）、状态栏摘要、分时与日/周/月 K、贵金属单位换算、四市场报价与自选股 JSON 互导。"
+categories = ["tools"]
+icon = "icon.svg"
+icon-dark = "icon_dark.svg"
+engines.openidea = "^1.18"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:watchlist"]
+
+[capabilities]
+required = ["storage"]
+optional = ["net:hq.sinajs.cn", "net:suggest3.sinajs.cn", "net:push2his.eastmoney.com"]
+
+[[contributes.commands]]
+id = "refresh"
+title = "行情：刷新"
+category = "股市行情"
+
+[[contributes.commands]]
+id = "show"
+title = "行情：打开行情窗"
+category = "股市行情"
+
+[[contributes.commands]]
+id = "add"
+title = "行情：添加自选"
+category = "股市行情"
+
+[[contributes.commands]]
+id = "remove"
+title = "行情：删除自选"
+category = "股市行情"
+
+[[contributes.commands]]
+id = "import"
+title = "行情：导入自选"
+category = "股市行情"
+
+[[contributes.commands]]
+id = "export"
+title = "行情：导出自选"
+category = "股市行情"
+
+[[contributes.statusBar]]
+id = "quote"
+text = "行情 —"
+tooltip = "股市行情：点击打开行情窗"
+command = "show"
+
+[[contributes.views]]
+id = "watchlist"
+title = "行情"
+icon = "view.svg"
+location = "right"
+web = "web/index.html"
+
+[[contributes.settings]]
+schema = "settings/general.json"
+title = "股市行情"

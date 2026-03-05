@@ -1,0 +1,37 @@
+id = "iewiewiew.markdown-to-image"
+name = "Markdown 长图"
+version = "0.0.1"
+description = "将 Markdown 导出为适合手机阅读的 PNG 长图。"
+authors = ["iewiewiew"]
+license = "MIT"
+homepage = "https://github.com/iewiewiew/extensions/blob/master/openidea-extensions/markdown-to-image/README.md"
+change-notes = "首发版本，支持 Markdown 长图导出和保存后的分片预览。"
+categories = ["tools"]
+icon = "icon.svg"
+icon-dark = "icon_dark.svg"
+engines.openidea = "^1.18"
+wasm = "dist/plugin.wasm"
+
+[capabilities]
+required = ["project.read"]
+
+[[contributes.commands]]
+id = "export"
+title = "导出长图"
+icon = "menu-no-icon.svg"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "export"
+when = "editorPath && editorLangId == markdown"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "export"
+
+[[contributes.dialogs]]
+id = "long-image"
+title = "导出长图"
+width = 420
+height = 240
+web = "web/index.html"

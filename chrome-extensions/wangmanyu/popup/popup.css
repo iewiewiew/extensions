@@ -1,0 +1,328 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --ink: #252a2c;
+  --muted: #625d55;
+  --paper: #fff;
+  --blue: #28647d;
+  --red: #a92530;
+  --rule: #e5e5e5;
+  margin: 0;
+  width: 688px;
+  padding: 18px 10px 8px;
+  font: 13px/1.4 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.desk-calendar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 289px minmax(0, 1fr);
+  border: 1px solid var(--rule);
+  border-bottom: 4px solid #b79452;
+  border-radius: 6px 6px 3px 3px;
+  background: var(--paper);
+  box-shadow: 0 3px 8px rgb(0 0 0 / 12%);
+}
+
+.binding {
+  position: absolute;
+  z-index: 4;
+  inset: -10px 5% auto;
+  height: 23px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+.binding span {
+  width: 8px;
+  height: 22px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #7d7a70, #f9f7ec 46%, #87847b 75%, #54534c);
+  box-shadow: 0 2px #3f3b35, 2px 2px 3px rgb(0 0 0 / 28%);
+}
+
+.photo-frame {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+  transition: opacity 0.55s ease;
+}
+
+.photo.is-fading {
+  opacity: 0;
+}
+
+.photo-nav {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.photo-frame:hover .photo-nav,
+.photo-frame:focus-within .photo-nav {
+  opacity: 1;
+}
+
+.photo-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+  font-size: 27px;
+  line-height: 36px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgb(0 0 0 / 52%);
+  border-radius: 4px;
+  pointer-events: auto;
+}
+
+.photo-nav-prev {
+  left: 4px;
+}
+
+.photo-nav-next {
+  right: 4px;
+}
+
+.photo-nav-btn:hover,
+.photo-nav-btn:focus,
+.photo-nav-btn:active {
+  color: #fff;
+  background: rgb(0 0 0 / 75%);
+}
+
+.photo-index {
+  position: absolute;
+  top: 16px;
+  right: 8px;
+  z-index: 3;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.35);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+.quote-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  padding: 36px 14px 14px;
+  text-align: center;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%);
+}
+
+.quote {
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+.quote.fade-in {
+  animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.calendar-page {
+  min-width: 0;
+  padding: 14px 17px 8px;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.calendar-header h1 {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  font: 16px/1 Georgia, "Songti SC", serif;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.month-number {
+  font-size: 50px;
+  font-style: italic;
+  color: var(--red);
+}
+
+.month-nav {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.month-nav button {
+  min-width: 28px;
+  min-height: 28px;
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+.month-nav button:hover {
+  background: #f5e9e5;
+}
+
+.month-nav button[aria-label] {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.weekdays,
+.calendar-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.weekdays {
+  padding: 3px 0;
+  color: white;
+  background: var(--blue);
+}
+
+#calendar {
+  display: flex;
+  flex-direction: column;
+  height: 330px;
+  overflow-y: auto;
+}
+
+.calendar-week {
+  flex: 1 0 auto;
+  align-content: start;
+  grid-auto-rows: min-content;
+  row-gap: 2px;
+  padding: 3px 0;
+}
+
+.calendar-week:not(:last-child) {
+  border-bottom: 1px solid #f0eae1;
+}
+
+.calendar-day {
+  grid-row: 1;
+  display: grid;
+  align-items: center;
+  min-height: 30px;
+  line-height: 1.1;
+}
+
+.day-number {
+  display: block;
+  width: fit-content;
+  min-width: 21px;
+  margin: 0 auto;
+  padding: 2px;
+  border-radius: 4px;
+  font-weight: 650;
+}
+
+.calendar-day[aria-current="date"] .day-number {
+  color: white;
+  background: var(--blue);
+}
+
+.event-bar {
+  min-width: 0;
+  margin: 0 1px;
+  padding: 1px 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--event-bg);
+  color: var(--event-ink);
+  font-size: 10px;
+  line-height: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.site-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 7px;
+  padding-top: 5px;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.site-info a {
+  color: var(--blue);
+  font: italic 13px Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .photo-nav,
+  .quote.fade-in {
+    transition: none;
+    animation: none;
+  }
+}

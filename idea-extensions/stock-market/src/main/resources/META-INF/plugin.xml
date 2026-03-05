@@ -1,0 +1,37 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.github.stockmarket</id>
+
+    <!-- Public plugin name should be written in Title Case.
+     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Stock Market</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor>Stock Market Contributors</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
+    <description><![CDATA[
+        在 IntelliJ IDEA 中查看 A 股、港股、美股和贵金属实时行情，管理自选股并在状态栏快速查看价格。
+        ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+
+    <!-- Extensions defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="Stock Market" anchor="right"
+                    factoryClass="com.github.stockmarket.ui.StockToolWindowFactory"
+                    icon="AllIcons.Toolwindows.ToolWindowPalette"/>
+        <statusBarWidgetFactory id="StockMarketStatusBarWidget"
+                                implementation="com.github.stockmarket.statusbar.StockStatusBarWidgetFactory"/>
+        <applicationConfigurable id="com.github.stockmarket.settings"
+                                 displayName="Stock Market"
+                                 parentId="tools"
+                                 instance="com.github.stockmarket.settings.StockSettingsConfigurable"/>
+    </extensions>
+
+</idea-plugin>

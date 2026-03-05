@@ -1,0 +1,25 @@
+{
+  "properties": {
+    "autoRefresh": {
+      "type": "boolean",
+      "title": "交易时段自动刷新",
+      "default": true
+    },
+    "refreshInterval": {
+      "type": "integer",
+      "title": "刷新间隔（秒，5–300）",
+      "default": 15
+    },
+    "defaultMarket": {
+      "type": "string",
+      "title": "添加自选时的默认市场",
+      "enum": ["CN", "HK", "US", "PM"],
+      "default": "CN"
+    },
+    "statusSymbol": {
+      "type": "string",
+      "title": "状态栏显示的自选（代码，留空取第一只）",
+      "default": ""
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "曼昱加油站",
+  "version": "1.0.0",
+  "description": "每天看看曼昱，希望能像她一样状态拉满",
+  "permissions": ["storage"],
+  "host_permissions": ["https://wangmanyu.top/*"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "曼昱加油站 · 台历",
+    "default_icon": {
+      "16": "assets/icon-16.png",
+      "48": "assets/icon-48.png",
+      "128": "assets/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "assets/icon-16.png",
+    "48": "assets/icon-48.png",
+    "128": "assets/icon-128.png"
+  }
+}

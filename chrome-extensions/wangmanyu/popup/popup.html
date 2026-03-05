@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>曼昱加油站</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="desk-calendar">
+      <div class="binding" aria-hidden="true"></div>
+      <div class="photo-frame">
+        <img id="photo" class="photo" alt="王曼昱" />
+        <div class="photo-nav">
+          <button id="photo-prev-btn" type="button" class="photo-nav-btn photo-nav-prev" aria-label="上一张照片">‹</button>
+          <button id="photo-next-btn" type="button" class="photo-nav-btn photo-nav-next" aria-label="下一张照片">›</button>
+        </div>
+        <span id="photo-index" class="photo-index"></span>
+        <div class="quote-overlay">
+          <blockquote id="quote" class="quote"></blockquote>
+        </div>
+      </div>
+
+      <div class="calendar-page">
+        <header class="calendar-header">
+          <h1 id="month-title" aria-live="polite"></h1>
+          <nav class="month-nav" aria-label="月份">
+            <button id="prev-month" type="button" aria-label="上个月">‹</button>
+            <button id="current-month" type="button">本月</button>
+            <button id="next-month" type="button" aria-label="下个月">›</button>
+          </nav>
+        </header>
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div id="calendar"></div>
+
+        <footer class="site-info">
+          <a href="https://wangmanyu.top/other/wmy-tabletennis-calendar-chrome.zip" target="_blank" rel="noopener noreferrer" aria-label="下载曼昱加油站 ZIP">wangmanyu.top</a>
+          <span>微信小程序 ManYu209</span>
+        </footer>
+      </div>
+    </main>
+
+    <script src="../shared/quotes.js"></script>
+    <script src="popup.js"></script>
+    <script src="calendar.js"></script>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>导出长图</title>
+    <style id="docstyle">
+.page {
+  width: 360px;
+  box-sizing: border-box;
+  padding: 18px;
+  background: white;
+  color: #222;
+  font: 16px/1.5 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+.page > :first-child { margin-top: 0; }
+.page > :last-child { margin-bottom: 0; }
+.page code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875em;
+  background: #f0f2f4;
+  border-radius: 3px;
+  padding: 0.12em 0.3em;
+}
+.page pre {
+  margin: 1em 0;
+  padding: 10px 12px;
+  background: #f6f8fa;
+  border: 1px solid #dce1e6;
+  border-radius: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+.page pre code {
+  background: transparent;
+  padding: 0;
+}
+.page a { color: #175a9e; text-decoration: underline; }
+.page h5, .page h6 { font-size: 0.9em; }
+.page th { background: #f3f5f7; }
+.page blockquote { margin-inline: 0; padding-inline-start: 12px; border-inline-start: 2px solid #ccc; }
+.page blockquote[class^="markdown-alert-"] { padding: 6px 10px; background: #f3f6fa; border-color: #647e99; }
+.page blockquote[class^="markdown-alert-"] p { margin: 0; }
+.page .markdown-alert-note::before { content: "说明"; }
+.page .markdown-alert-tip::before { content: "提示"; }
+.page .markdown-alert-important::before { content: "重要"; }
+.page .markdown-alert-warning::before { content: "警告"; }
+.page .markdown-alert-caution::before { content: "注意"; }
+.page blockquote[class^="markdown-alert-"]::before { display: block; font-weight: 600; }
+.page table { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.page th, .page td { border: 1px solid #ccc; padding: 4px; vertical-align: top; }
+.page img { max-width: 100%; height: auto; }
+.page td img { display: block; margin-inline: auto; }
+.page dt, .page summary { font-weight: 600; }
+.page dd { margin-inline-start: 1.25em; }
+.page .math { font-family: ui-monospace, monospace; font-size: 0.9em; }
+.page .math-display { display: block; padding: 8px; background: #f6f8fa; white-space: pre-wrap; }
+.page .footnote-definition { font-size: 0.875em; }
+.page .footnote-definition p:first-of-type { display: inline; margin-inline-start: 0.35em; }
+.page .img-skip { color: #555; font-size: 0.875em; }
+    </style>
+    <style>
+:root { color-scheme: light dark; }
+body {
+  margin: 0;
+  padding: 0 0 12px;
+  background: var(--openidea-bg, #ffffff);
+  color: var(--openidea-fg, #1f2328);
+  font: var(--openidea-font-size, 13px) var(--openidea-font-ui, -apple-system, sans-serif);
+}
+.state { display: block; padding: 12px 12px 4px; }
+.track { height: 3px; margin: 4px 12px 10px; border-radius: 2px; background: var(--openidea-border, #e5e7eb); overflow: hidden; }
+.track > i { display: block; height: 100%; width: 0; background: var(--openidea-accent, #c8553d); transition: width .12s linear; }
+.hint { padding: 4px 12px; color: var(--openidea-fg-muted, #6b6b6b); line-height: 1.7; }
+.hint { overflow-wrap: anywhere; }
+.preview { max-height: 65vh; max-width: 1080px; overflow: auto; margin: 4px 12px 8px; }
+.preview img { display: block; width: 100%; height: auto; background: white; }
+.notes { margin: 0 12px 8px; padding: 8px 10px; border: 1px solid var(--openidea-border, #e5e7eb);
+         border-radius: 6px; color: var(--openidea-fg-muted, #6b6b6b); line-height: 1.7; font-size: 12px; }
+.notes b { color: var(--openidea-fg, #1f2328); }
+.notes .why { color: var(--openidea-fg-muted, #6b6b6b); }
+#plan { margin: 4px 12px 10px; }
+#plan .sum { color: var(--openidea-fg, #1f2328); line-height: 1.7; margin: 0 0 8px; }
+.plan-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--openidea-border, #e5e7eb); }
+.plan-row .label { flex: 1; line-height: 1.5; word-break: break-word; }
+.plan-row button { flex: 0 0 auto; font: inherit; font-size: 12px; padding: 3px 9px; cursor: pointer;
+                   color: var(--openidea-fg, #1f2328); background: var(--openidea-bg-elevated, #f6f6f6);
+                   border: 1px solid var(--openidea-border, #e5e7eb); border-radius: 5px; }
+.plan-row button:hover { background: var(--openidea-bg-hover, #ececec); }
+.plan-more { color: var(--openidea-fg-muted, #6b6b6b); padding: 6px 0 0; font-size: 12px; }
+.hint b { color: var(--openidea-fg, #1f2328); font-weight: 600; }
+.err { color: var(--openidea-danger, #b42318); }
+#stage { position: absolute; left: -100000px; top: 0; pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <span class="state" id="state" role="status">正在读取 Markdown…</span>
+    <div class="track" id="track"><i id="bar"></i></div>
+    <div class="preview" id="preview" role="region" aria-label="长图预览" tabindex="0" hidden></div>
+    <div class="notes" id="notes" hidden></div>
+    <section id="plan" hidden>
+      <p class="sum" id="plan-sum"></p>
+      <div id="plan-list"></div>
+      <div class="plan-more" id="plan-more" hidden></div>
+    </section>
+    <main class="hint" id="hint"></main>
+    <div id="stage" aria-hidden="true"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

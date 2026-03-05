@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "股市行情",
+  "version": "1.2.0",
+  "description": "点击浏览器插件图标查看自选股实时行情",
+  "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": [
+    "http://hq.sinajs.cn/*",
+    "https://hq.sinajs.cn/*",
+    "http://suggest3.sinajs.cn/*",
+    "https://suggest3.sinajs.cn/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "自选股行情",
+    "default_icon": {
+      "16": "assets/stock-icon.png",
+      "48": "assets/stock-icon.png",
+      "128": "assets/stock-icon.png"
+    }
+  },
+  "icons": {
+    "16": "assets/stock-icon.png",
+    "48": "assets/stock-icon.png",
+    "128": "assets/stock-icon.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "sina_referer",
+        "enabled": true,
+        "path": "rules/sina-referer.json"
+      }
+    ]
+  }
+}

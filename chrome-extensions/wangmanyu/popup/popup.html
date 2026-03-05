@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>曼昱加油站</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="photo-frame" id="photo-frame">
+      <img id="photo" class="photo" alt="王曼昱" />
+      <div class="photo-nav" aria-hidden="true">
+        <button id="photo-prev-btn" type="button" class="photo-nav-btn photo-nav-prev" aria-label="上一张">‹</button>
+        <button id="photo-next-btn" type="button" class="photo-nav-btn photo-nav-next" aria-label="下一张">›</button>
+      </div>
+      <span id="photo-index" class="photo-index">1 / 6</span>
+      <div class="quote-overlay">
+        <blockquote id="quote" class="quote"></blockquote>
+      </div>
+    </div>
+
+    <section class="content">
+      <div class="site-info">
+        <div class="site-info-row">
+          <span class="site-info-label">更多资讯</span>
+          <a href="https://wangmanyu.top" target="_blank" rel="noopener noreferrer">wangmanyu.top</a>
+        </div>
+        <div class="site-info-row">
+          <span class="site-info-label">vx小程序</span>
+          <span class="site-info-value">ManYu209</span>
+        </div>
+      </div>
+    </section>
+
+    <script src="../shared/quotes.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

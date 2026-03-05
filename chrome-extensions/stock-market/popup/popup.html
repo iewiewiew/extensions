@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>自选股行情</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="popup-header">
+        <h1>自选股</h1>
+        <span id="status" class="status"></span>
+        <div class="header-actions">
+          <button id="import-btn" type="button" class="btn-header">导入</button>
+          <button id="export-btn" type="button" class="btn-header">导出</button>
+          <button id="refresh-btn" type="button" class="btn-icon" title="刷新">↻</button>
+        </div>
+      </header>
+
+      <section id="quotes-view" class="quotes-view">
+        <div class="add-section">
+          <div class="search-row">
+            <div class="search-box">
+              <input
+                id="code-input"
+                type="text"
+                placeholder="搜索名称或编号，如：兴业、601166、黄金"
+                maxlength="32"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <ul id="search-results" class="search-results" hidden></ul>
+            </div>
+            <button id="add-btn" type="button" disabled>添加</button>
+          </div>
+          <p id="search-status" class="search-status" hidden>搜索中...</p>
+          <p id="query-error" class="query-error" hidden>未找到匹配的股票，请换个关键词</p>
+        </div>
+        <ul id="quotes-list" class="quotes-list"></ul>
+        <p id="quotes-empty" class="empty-tip" hidden>暂无自选股</p>
+        <p id="import-status" class="import-status" hidden></p>
+      </section>
+      <input id="import-file" type="file" accept=".json,application/json" hidden />
+    </div>
+
+    <script src="../shared/utils.js"></script>
+    <script src="../shared/search.js"></script>
+    <script src="../shared/transfer.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="../shared/api.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,261 @@
+{
+  "name": "stock-market",
+  "displayName": "Stock Market",
+  "description": "View stock market data, manage watchlist, and see real-time prices in VSCode",
+  "version": "0.0.2",
+  "publisher": "your-publisher-id",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/your-repo.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:stockMarketWatchlist",
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "stock-market-container",
+          "title": "Stock Market",
+          "icon": "$(graph)"
+        }
+      ]
+    },
+    "views": {
+      "stock-market-container": [
+        {
+          "id": "stockMarketWatchlist",
+          "name": "Watchlist",
+          "icon": "$(list-unordered)",
+          "contextualTitle": "Stock Watchlist"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "stock-market.refreshWatchlist",
+        "title": "Refresh Watchlist",
+        "icon": "$(refresh)",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.searchAndAddStock",
+        "title": "Search and Add Stock",
+        "icon": "$(search)",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.removeStock",
+        "title": "Remove Stock from Watchlist",
+        "icon": "$(remove)",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.editStock",
+        "title": "Edit Stock",
+        "icon": "$(edit)",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.showPriceDetails",
+        "title": "Show Price Details",
+        "icon": "$(info)",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.togglePanel",
+        "title": "Toggle Stock Market Panel",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.openStatusBarStockMenu",
+        "title": "Manage Stock from Status Bar",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.importWatchlist",
+        "title": "导入自选股",
+        "icon": "$(cloud-download)",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.exportWatchlist",
+        "title": "导出自选股",
+        "icon": "$(cloud-upload)",
+        "category": "Stock Market"
+      },
+      {
+        "command": "stock-market.openStatusBarMenu",
+        "title": "打开股票行情菜单",
+        "category": "Stock Market"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "stock-market.refreshWatchlist",
+          "when": "view == stockMarketWatchlist",
+          "group": "navigation"
+        },
+        {
+          "command": "stock-market.searchAndAddStock",
+          "when": "view == stockMarketWatchlist",
+          "group": "navigation"
+        },
+        {
+          "command": "stock-market.importWatchlist",
+          "when": "view == stockMarketWatchlist",
+          "group": "2_transfer@1"
+        },
+        {
+          "command": "stock-market.exportWatchlist",
+          "when": "view == stockMarketWatchlist",
+          "group": "2_transfer@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "stock-market.showPriceDetails",
+          "when": "view == stockMarketWatchlist",
+          "group": "inline"
+        },
+        {
+          "command": "stock-market.editStock",
+          "when": "view == stockMarketWatchlist",
+          "group": "inline"
+        },
+        {
+          "command": "stock-market.removeStock",
+          "when": "view == stockMarketWatchlist",
+          "group": "inline"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Stock Market",
+      "properties": {
+        "stockMarket.refreshInterval": {
+          "type": "number",
+          "default": 5,
+          "minimum": 3,
+          "maximum": 300,
+          "description": "Auto-refresh interval for stock prices in seconds (3-300)"
+        },
+        "stockMarket.marketType": {
+          "type": "string",
+          "default": "CN",
+          "enum": [
+            "US",
+            "HK",
+            "CN",
+            "PM"
+          ],
+          "description": "Default market type (US, HK, China A-shares, or Precious Metals)"
+        },
+        "stockMarket.showChangePercent": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show price change percentage in watchlist"
+        },
+        "stockMarket.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable auto-refresh for stock prices"
+        },
+        "stockMarket.watchlist": {
+          "type": "array",
+          "default": [
+            {
+              "id": "CN-000001",
+              "symbol": "000001",
+              "name": "上证指数",
+              "label": "UP",
+              "marketType": "CN",
+              "showTemperature": true
+            },
+            {
+              "id": "CN-515450",
+              "symbol": "515450",
+              "name": "红利低波50ETF南方",
+              "label": "红利",
+              "marketType": "CN"
+            },
+            {
+              "id": "CN-513600",
+              "symbol": "513600",
+              "name": "恒生ETF",
+              "label": "恒生",
+              "marketType": "CN"
+            }
+          ],
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "symbol": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string",
+                "description": "Short label shown in status bar, e.g. UP, 红利"
+              },
+              "showTemperature": {
+                "type": "boolean",
+                "description": "Show amplitude (🌡) in status bar"
+              },
+              "marketType": {
+                "type": "string",
+                "enum": [
+                  "US",
+                  "HK",
+                  "CN",
+                  "PM"
+                ]
+              }
+            }
+          },
+          "description": "User's watchlist of stocks"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "stock-market.togglePanel",
+        "key": "ctrl+shift+s",
+        "mac": "cmd+shift+s",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src",
+    "test:transfer": "npm run compile && node tests/watchlist-transfer.test.cjs",
+    "test": "npm run lint && npm run test:transfer"
+  },
+  "devDependencies": {
+    "@types/node": "22.x",
+    "@types/vscode": "^1.85.0",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.7.2"
+  }
+}

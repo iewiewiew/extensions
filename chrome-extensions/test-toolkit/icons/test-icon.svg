@@ -1,0 +1,9 @@
+<svg width="256" height="256" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#F5F5F3"/>
+  <!-- 用实心环代替 stroke，避免部分渲染器丢弃描边 -->
+  <path fill="#111111" fill-rule="evenodd"
+    d="M64 28a36 36 0 1 1 0 72a36 36 0 1 1 0-72zm0 4a32 32 0 1 0 0 64a32 32 0 1 0 0-64z"/>
+  <path fill="#111111" fill-rule="evenodd"
+    d="M64 42a22 22 0 1 1 0 44a22 22 0 1 1 0-44zm0 4a18 18 0 1 0 0 36a18 18 0 1 0 0-36z"/>
+  <circle cx="64" cy="64" r="7" fill="#22C99A"/>
+</svg>

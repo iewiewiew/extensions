@@ -1,0 +1,28 @@
+{
+  "name": "dsh-gitee",
+  "version": "0.1.0",
+  "description": "Gitee workbench for DeepSeek Harness: inbox, PRs, issues and repository browsing",
+  "author": "iewiewiew",
+  "homepage": "https://github.com/iewiewiew/extensions/tree/master/dsh-extensions/gitee",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iewiewiew/extensions.git",
+    "directory": "dsh-extensions/gitee"
+  },
+  "bugs": { "url": "https://github.com/iewiewiew/extensions/issues" },
+  "keywords": ["deepseek-harness", "dsh", "gitee", "pull-request", "issue"],
+  "license": "MIT",
+  "type": "module",
+  "exports": { ".": "./index.js", "./client": "./client.js", "./icon": "./icons/gitee.svg" },
+  "files": ["index.js", "client.js", "lib", "skills", "icons/gitee.svg", "cordis.patch.yml", "CHANGELOG.md", "LICENSE"],
+  "scripts": { "test": "node --test" },
+  "engines": { "dsh": ">=0.2.2-rc.5 <0.3.0 || >=0.4.0-rc.1 <0.5.0" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar"]
+    }
+  }
+}

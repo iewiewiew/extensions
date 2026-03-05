@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Market quotes",
+    "description": "Open Stocks on the left side of the composer toolbar to watch A-shares, HK, US and precious metals, with v1 JSON import and export; exposes stock_quote and stock_watchlist tools to the agent.",
+    "detail": "docs/DETAIL.md"
+  }
+}

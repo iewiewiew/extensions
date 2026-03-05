@@ -1,0 +1,8 @@
+url: https://github.com/iewiewiew/extensions/tree/master/dsh-extensions/gitee
+name: iewiewiew/extensions#gitee
+category: tools
+icon: https://raw.githubusercontent.com/iewiewiew/extensions/master/dsh-extensions/gitee/assets/icon-180.png
+tarball: https://github.com/iewiewiew/extensions/releases/download/dsh-gitee-v0.1.0/dsh-gitee-0.1.0.tgz
+description:
+  en: Browse Gitee code, track issues and reviews, and create pull requests in DeepSeek Harness.
+  zh: 在 DeepSeek Harness 中聚合多仓库待办，查看 PR、Issue 和源码，从所选分支快速创建 PR。

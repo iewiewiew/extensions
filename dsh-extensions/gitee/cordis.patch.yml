@@ -1,0 +1,5 @@
+- insert:
+    - id: gitee
+      name: dsh-gitee
+      # 令牌由工作台设置写入 DSH 凭据存储 gitee/token。
+      # 可选配置：responseTtlMs、maxResponseEntries、requestTimeoutMs。

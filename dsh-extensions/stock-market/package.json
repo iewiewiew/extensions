@@ -1,0 +1,61 @@
+{
+  "name": "dsh-stock-market",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Watchlist quotes for A-shares, HK, US and precious metals in DeepSeek Harness: a watchlist preview and flyout in the conversation composer, a settings page, and stock_quote / stock_watchlist tools for the agent.",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "stock-market",
+    "watchlist"
+  ],
+  "license": "MIT",
+  "author": "iewiewiew",
+  "homepage": "https://github.com/iewiewiew/extensions/tree/master/dsh-extensions/stock-market",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iewiewiew/extensions.git",
+    "directory": "dsh-extensions/stock-market"
+  },
+  "bugs": {
+    "url": "https://github.com/iewiewiew/extensions/issues"
+  },
+  "engines": {
+    "dsh": ">=0.2.2-rc.1 <0.3.0 || >=0.3.0-rc.1 <0.4.0"
+  }
+}

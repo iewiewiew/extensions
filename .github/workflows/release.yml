@@ -1,0 +1,27 @@
+name: 插件发布预检（只读）
+on:
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: 插件标识（例如 openidea/gitee）
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 生成预览并检查版本冲突
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: |
+          node scripts/release.mjs "$PLUGIN" --dry-run
+          node scripts/validate.mjs "$PLUGIN" --strict

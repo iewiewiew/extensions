@@ -1,0 +1,68 @@
+{
+  "name": "vscode-calendar",
+  "displayName": "Calendar",
+  "description": "A simple calendar extension for VSCode, Cursor and other compatible editors",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "author": "iewiewiew",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/iewiewiew/extensions.git",
+    "directory": "vscode-extensions/vscode-calendar"
+  },
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "calendarView",
+          "name": "Calendar",
+          "type": "webview",
+          "when": "true"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "calendar.refresh",
+        "title": "Refresh Calendar",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "calendar.focus",
+        "title": "Focus Calendar View",
+        "icon": "$(calendar)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "calendar.refresh",
+          "when": "view == calendarView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "package": "node ../../scripts/release.mjs vscode/calendar"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.60.0",
+    "@types/node": "^16.x",
+    "eslint": "^8.0.0",
+    "@vscode/vsce": "^2.22.0"
+  }
+}

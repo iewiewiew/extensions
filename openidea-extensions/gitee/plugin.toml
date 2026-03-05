@@ -1,0 +1,64 @@
+id = "iewiewiew.gitee"
+name = "Gitee"
+version = "0.1.0"
+description = "在 OpenIDEA 中筛选、创建和编辑 Gitee PR 与 Issue，预览代码变更，查看未读通知，管理远端分支和标签。"
+authors = ["iewiewiew"]
+license = "MIT"
+homepage = "https://github.com/iewiewiew/extensions/blob/master/openidea-extensions/gitee/README.md"
+change-notes = "首次发布。支持自动识别仓库、PR 与 Issue 搜索和筛选、变更预览、通知及分支和标签管理。"
+categories = ["vcs", "tools"]
+icon = "web/icons/gitee.svg"
+engines.openidea = "^1.18"
+wasm = "dist/plugin.wasm"
+activation = ["on-view:gitee"]
+
+[capabilities]
+required = ["net:gitee.com", "secrets", "vcs.read", "storage"]
+optional = ["process:git", "ide.commands"]
+
+[[contributes.secrets]]
+name = "token"
+label = "Gitee 私人令牌"
+description = "用于访问 Gitee V5 仓库、PR、Issue 和通知。请按需授予相应权限。"
+
+[[contributes.commands]]
+id = "show"
+title = "Gitee：打开工具窗口"
+category = "Gitee"
+
+[[contributes.commands]]
+id = "show-pulls"
+title = "Gitee：查看拉取请求"
+category = "Gitee"
+
+[[contributes.commands]]
+id = "open-repository"
+title = "Gitee：在 Gitee 上打开仓库"
+category = "Gitee"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "show-pulls"
+submenu = "Gitee"
+
+[[contributes.menus]]
+menu = "editor.context"
+command = "open-repository"
+submenu = "Gitee"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "show-pulls"
+submenu = "Gitee"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "open-repository"
+submenu = "Gitee"
+
+[[contributes.views]]
+id = "gitee"
+title = "Gitee"
+location = "right"
+icon = "web/icons/g.svg"
+web = "web/index.html"

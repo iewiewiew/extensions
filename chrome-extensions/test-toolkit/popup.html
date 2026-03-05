@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>测试工具集</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>测试工具集</h1>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="testdata">测试数据</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="calculator">计算器</button>
+    </nav>
+
+    <!-- 测试数据 -->
+    <section id="panel-testdata" class="tab-panel active" role="tabpanel">
+      <div class="data-section">
+        <div class="data-item">
+          <label>身份证号</label>
+          <div class="input-group">
+            <input type="text" id="idCard" readonly>
+            <button class="btn-generate" data-type="idCard">生成</button>
+            <button class="btn-copy" data-target="idCard" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>手机号</label>
+          <div class="input-group">
+            <input type="text" id="phone" readonly>
+            <button class="btn-generate" data-type="phone">生成</button>
+            <button class="btn-copy" data-target="phone" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>邮箱</label>
+          <div class="input-group">
+            <input type="text" id="email" readonly>
+            <button class="btn-generate" data-type="email">生成</button>
+            <button class="btn-copy" data-target="email" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>姓名（中文）</label>
+          <div class="input-group">
+            <input type="text" id="name" readonly>
+            <button class="btn-generate" data-type="name">生成</button>
+            <button class="btn-copy" data-target="name" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>银行卡号</label>
+          <div class="input-group">
+            <input type="text" id="bankCard" readonly>
+            <button class="btn-generate" data-type="bankCard">生成</button>
+            <button class="btn-copy" data-target="bankCard" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>地址</label>
+          <div class="input-group">
+            <input type="text" id="address" readonly>
+            <button class="btn-generate" data-type="address">生成</button>
+            <button class="btn-copy" data-target="address" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>UUID</label>
+          <div class="input-group">
+            <input type="text" id="uuid" readonly>
+            <button class="btn-generate" data-type="uuid">生成</button>
+            <button class="btn-copy" data-target="uuid" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>日期时间</label>
+          <div class="input-group">
+            <input type="text" id="datetime" readonly>
+            <button class="btn-generate" data-type="datetime">生成</button>
+            <button class="btn-copy" data-target="datetime" title="复制">复制</button>
+          </div>
+        </div>
+
+        <div class="data-item">
+          <label>随机字符串</label>
+          <div class="input-group">
+            <input type="text" id="randomString" readonly>
+            <button class="btn-generate" data-type="randomString">生成</button>
+            <button class="btn-copy" data-target="randomString" title="复制">复制</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-generate-all">一键生成全部</button>
+      </div>
+    </section>
+
+    <!-- 计算器 -->
+    <section id="panel-calculator" class="tab-panel" role="tabpanel" hidden>
+      <div class="calculator">
+        <div class="calc-display">
+          <div class="calc-expression" id="calcExpression"></div>
+          <div class="calc-result" id="calcResult">0</div>
+        </div>
+        <div class="calc-keys">
+          <button class="calc-btn calc-fn" data-action="clear">AC</button>
+          <button class="calc-btn calc-fn" data-action="negate">±</button>
+          <button class="calc-btn calc-fn" data-action="percent">%</button>
+          <button class="calc-btn calc-op" data-action="operator" data-value="/">÷</button>
+
+          <button class="calc-btn" data-action="digit" data-value="7">7</button>
+          <button class="calc-btn" data-action="digit" data-value="8">8</button>
+          <button class="calc-btn" data-action="digit" data-value="9">9</button>
+          <button class="calc-btn calc-op" data-action="operator" data-value="*">×</button>
+
+          <button class="calc-btn" data-action="digit" data-value="4">4</button>
+          <button class="calc-btn" data-action="digit" data-value="5">5</button>
+          <button class="calc-btn" data-action="digit" data-value="6">6</button>
+          <button class="calc-btn calc-op" data-action="operator" data-value="-">−</button>
+
+          <button class="calc-btn" data-action="digit" data-value="1">1</button>
+          <button class="calc-btn" data-action="digit" data-value="2">2</button>
+          <button class="calc-btn" data-action="digit" data-value="3">3</button>
+          <button class="calc-btn calc-op" data-action="operator" data-value="+">+</button>
+
+          <button class="calc-btn calc-zero" data-action="digit" data-value="0">0</button>
+          <button class="calc-btn" data-action="decimal">.</button>
+          <button class="calc-btn calc-eq" data-action="equals">=</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "exportedAt": "2026-08-14T10:30:00.000Z",
+  "watchlist": [
+    {
+      "id": "legacy-1",
+      "code": "sh600519",
+      "name": "贵州茅台"
+    },
+    {
+      "id": "legacy-2",
+      "code": "sz000582",
+      "name": "北部湾港"
+    },
+    {
+      "id": "legacy-3",
+      "code": "hf_xau",
+      "name": "国际金价"
+    }
+  ]
+}
+

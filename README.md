@@ -1,6 +1,6 @@
 # Extensions — 多平台股票行情与实用工具集
 
-涵盖 **Chrome 插件、VSCode 扩展、IntelliJ IDEA 插件**三端，核心聚焦 A 股 / 港股 / 美股 / 贵金属实时行情，辅以开发测试工具。所有行情数据来自 **新浪财经免费 API**，无需 API Key。
+涵盖 **Chrome 插件、VSCode 扩展、IntelliJ IDEA 插件、OpenIDEA 插件**四端，核心聚焦 A 股 / 港股 / 美股 / 贵金属实时行情，辅以开发测试工具。行情数据来自 **新浪财经免费 API**，分时/K 线来自东方财富公开接口，均无需 API Key。
 
 ---
 
@@ -9,6 +9,7 @@
 - [股市行情（Chrome 插件）](#股市行情chrome-插件)
 - [股市行情（VSCode 扩展）](#股市行情vscode-扩展)
 - [股市行情（IntelliJ IDEA 插件）](#股市行情intellij-idea-插件)
+- [股市行情（OpenIDEA 插件）](#股市行情openidea-插件)
 - [测试工具集（Chrome 插件）](#测试工具集chrome-插件)
 - [曼昱加油站（Chrome 插件）](#曼昱加油站chrome-插件)
 - [Calendar（VSCode 扩展）](#calendarvscode-扩展)
@@ -194,6 +195,62 @@ cd idea-extensions/stock-market
 
 ---
 
+## 股市行情（OpenIDEA 插件）
+
+> 版本 0.0.1，需要 OpenIDEA 0.1.55+（插件 API 1.18）。
+
+> 目录：`openidea-extensions/stock-market/`  
+> 技术栈：Rust → WebAssembly（`wasm32-wasip2`）+ WebView 页面
+
+### 功能
+
+| 功能 | 说明 |
+|------|------|
+| **行情窗** | 右侧工具窗四列报价：名称/代码（上下两行合并一列）、现价、涨跌幅、涨跌额；现价按涨跌方向着色，悬停看最高/最低/昨收/今开 |
+| **定时刷新** | 页面计时器按设置间隔（默认 15 秒，5–300 秒），仅交易时段跑；贵金属 24 小时 |
+| **搜索添加** | 代码 / 中文名 / 拼音（`600519`、`茅台`、`gzmt`、`00700`、`AAPL`、`XAU`） |
+| **删除与排序** | 选中删除；拖拽顺序落库；点表头只是临时排序 |
+| **状态栏** | 首条自选价格与涨跌，点击打开行情窗 |
+| **分时 / K 线** | 点行展开分时，可切日 K / 周 K / 月 K；悬停看点位 |
+| **贵金属换算** | 美元/盎司 ⇄ 元/克 一键切换（新浪 USDCNY 实时汇率） |
+| **导入导出** | `stock-market-watchlist` v1，与 Chrome / VSCode / IDEA 三端互导 |
+
+### 数据与权限
+
+- 报价与搜索：新浪财经公开接口（`hq.sinajs.cn`、`suggest3.sinajs.cn`，GBK，需 Referer）
+- 图表：东方财富 `push2his.eastmoney.com`（UTF-8 JSON）
+- 能力：`storage` 必需；三个 `net:` 均可选，拒绝后只降级为无行情 / 无图表
+
+### 安装
+
+```bash
+cd openidea-extensions/stock-market
+openidea-plugin link        # 开发期：链接目录
+```
+
+打开 **Settings › Plugins**，点 **Review Permissions… → Allow**，Find Action 执行「行情：打开行情窗」。
+
+本地打包（私钥只留本机，不入仓库）：
+
+```bash
+openidea-plugin pack . --key ~/secrets/iewiewiew.key --publisher iewiewiew
+```
+
+产物 `iewiewiew.stock-market-0.0.1.oiplugin`，通过 Settings › Plugins › ⚙ › Install Plugin from Disk 安装。
+
+### 开发运行
+
+```bash
+cd openidea-extensions/stock-market
+cargo test              # 46 单元/契约 + 10 页面协议 + 3 刷新链路
+openidea-plugin build   # 构建 wasm 并校验包
+openidea-plugin check   # 只校验
+```
+
+详细说明见 [OpenIDEA 插件开发文档](docs/OpenIDEA插件开发文档.md)。
+
+---
+
 ## 测试工具集（Chrome 插件）
 
 > 目录：`chrome-extensions/test-toolkit/`
@@ -276,6 +333,7 @@ code --install-extension *.vsix    # 安装
 | Chrome 插件 | 现代浏览器（Chrome 88+） |
 | VSCode 扩展 | Node.js 18+、VSCode 1.85+ |
 | IDEA 插件 | JDK 21、Gradle |
+| OpenIDEA 插件 | Rust stable、`wasm32-wasip2`、OpenIDEA 0.1.55、`openidea-plugin` |
 
 ### 快速开始
 
@@ -295,6 +353,11 @@ code .             # 在 VSCode 中打开，按 F5 启动调试
 # IDEA 插件开发
 cd idea-extensions/stock-market
 ./gradlew runIde   # 启动开发实例
+
+# OpenIDEA 插件开发
+cd openidea-extensions/stock-market
+cargo test && openidea-plugin build
+openidea-plugin link      # 链接到本机 IDE
 ```
 
 ### 文档

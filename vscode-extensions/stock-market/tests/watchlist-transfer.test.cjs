@@ -6,7 +6,7 @@ const {
     parseWatchlistTransfer,
 } = require('../out/watchlistTransfer');
 
-const fixturePath = path.resolve(__dirname, '..', '..', '..', 'docs', 'tmp', 'stock-watchlist-2026-11-08.json');
+const fixturePath = path.resolve(__dirname, '..', '..', '..', 'docs', 'tmp', 'stock-market-watchlist-example.json');
 const raw = JSON.parse(fs.readFileSync(fixturePath, 'utf8'));
 const parsed = parseWatchlistTransfer(raw);
 

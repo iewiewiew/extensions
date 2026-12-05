@@ -68,7 +68,7 @@ vsce package
 解决：自定义布局，改为展示 Status Bar
 
 插件配置地址（Cmd+Shift+P 打开命令面板，输入以下地址可以打开 json）
-/Users/menghuawei/Library/Application\ Support/Code/User/settings.json
+~/Library/Application\ Support/Code/User/settings.json
 
 ## 发布插件
 

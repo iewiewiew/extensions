@@ -354,6 +354,18 @@ mod tests {
     }
 
     #[test]
+    fn parses_shanghai_gold_au9999() {
+        let payload = "806.32,0,796.11,809.98,809.00,779.00,02:30:00,782.49,786.50,13654,10.00,1.00,2026-12-05,沪金99";
+        let quote = parse(Market::Pm, "AU9999", "gds_AU9999", payload).expect("au9999");
+        assert_eq!(quote.name, "沪金99");
+        assert!((quote.price - 806.32).abs() < 0.001);
+        assert!((quote.prev_close - 782.49).abs() < 0.001);
+        assert!((quote.high - 809.00).abs() < 0.001);
+        assert!((quote.low - 779.00).abs() < 0.001);
+        assert_eq!(quote.unit, Some("元/克"));
+    }
+
+    #[test]
     fn parses_usdcny() {
         let payload = "13:55:01,6.6686,6.6690,6.6596,101,6.6628,6.6701,6.6600,6.6690,美元人民币,2026-12-04";
         let rate = parse_usdcny(payload).unwrap();

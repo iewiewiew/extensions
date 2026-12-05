@@ -25,7 +25,7 @@ JVM 后端：可配合 Spring Boot、Ktor 开发 Web 服务、微服务和业务
 
 安装插件：点击左上角，选择 Settings，点击 Plugins，点击设置按钮，选择 Install Plugin from Disk
 
-数据存储：/Users/menghuawei/Library/Application Support/JetBrains/IntelliJIdea2026.2/options/stock-market.xml
+数据存储：~/Library/Application Support/JetBrains/IntelliJIdea2026.3/options/stock-market.xml
 
 
 

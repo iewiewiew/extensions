@@ -64,8 +64,8 @@ fn ready_pushes_snapshot_with_quotes_and_config() {
     send(&mut plugin, &host, serde_json::json!({"op":"ready"}));
 
     let snapshot = last_message(&host, "snapshot").expect("snapshot");
-    assert_eq!(snapshot["watchlist"].as_array().unwrap().len(), 3);
-    assert_eq!(snapshot["quotes"].as_array().unwrap().len(), 3);
+    assert_eq!(snapshot["watchlist"].as_array().unwrap().len(), 4);
+    assert_eq!(snapshot["quotes"].as_array().unwrap().len(), 4);
     assert_eq!(snapshot["config"]["refreshInterval"], 15);
     assert!(snapshot["trading"].is_boolean());
     assert!(snapshot["fetchedAt"].as_str().unwrap().contains(':'));
@@ -116,11 +116,11 @@ fn add_and_remove_roundtrip() {
         .find(|item| item["market"] == "HK")
         .expect("HK entry");
     assert_eq!(hk["symbol"], "00700");
-    assert_eq!(watchlist.len(), 4, "新增港股后共 4 只");
+    assert_eq!(watchlist.len(), 5, "新增港股后共 5 只");
 
     send(&mut plugin, &host, serde_json::json!({"op":"remove","key":"PM:XAU"}));
     let after_remove = last_message(&host, "snapshot").expect("snapshot after remove");
-    assert_eq!(after_remove["watchlist"].as_array().unwrap().len(), 3);
+    assert_eq!(after_remove["watchlist"].as_array().unwrap().len(), 4);
     assert_eq!(after_remove["notice"], "已删除 XAU");
 }
 
@@ -134,7 +134,7 @@ fn reorder_applies_key_order() {
         &host,
         serde_json::json!({
             "op":"reorder",
-            "keys":["CN:600036","PM:XAU","CN:000001"]
+            "keys":["PM:XAU","CN:600036","PM:AU9999","CN:000001"]
         }),
     );
 
@@ -145,7 +145,7 @@ fn reorder_applies_key_order() {
         .iter()
         .map(|item| item["symbol"].as_str().unwrap())
         .collect();
-    assert_eq!(symbols, ["600036", "XAU", "000001"]);
+    assert_eq!(symbols, ["XAU", "600036", "AU9999", "000001"]);
 }
 
 #[test]
@@ -159,15 +159,15 @@ fn export_then_import_into_fresh_host() {
     let json = exported["json"].as_str().unwrap().to_string();
     let parsed: Value = serde_json::from_str(&json).unwrap();
     assert_eq!(parsed["format"], "stock-market-watchlist");
-    assert_eq!(parsed["watchlist"].as_array().unwrap().len(), 3);
+    assert_eq!(parsed["watchlist"].as_array().unwrap().len(), 4);
 
     let fresh = host_with_data();
     let mut other = StockMarket::default();
     send(&mut other, &fresh, serde_json::json!({"op":"import","json":json}));
     let snapshot = last_message(&fresh, "snapshot").expect("snapshot after import");
-    assert_eq!(snapshot["watchlist"].as_array().unwrap().len(), 3);
+    assert_eq!(snapshot["watchlist"].as_array().unwrap().len(), 4);
     assert!(
-        snapshot["notice"].as_str().unwrap().contains("导入 3 只"),
+        snapshot["notice"].as_str().unwrap().contains("导入 4 只"),
         "notice: {}",
         snapshot["notice"]
     );

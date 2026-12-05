@@ -38,27 +38,37 @@ impl WatchItem {
     }
 }
 
-/// 首次使用时给出三只常用标的：上证指数、大盘金价、招商银行。
+/// 首次使用时给出四只常用标的：上证指数、大盘金价（沪金99）、招商银行、国际金价（伦敦金）。
 pub fn seed() -> Vec<WatchItem> {
     vec![
         WatchItem::new(Market::Cn, "000001", "上证指数").with_label("上证"),
-        WatchItem::new(Market::Pm, "XAU", "大盘金价").with_label("金价"),
+        WatchItem::new(Market::Pm, "AU9999", "大盘金价").with_label("金价"),
         WatchItem::new(Market::Cn, "600036", "招商银行").with_label("招行"),
+        WatchItem::new(Market::Pm, "XAU", "国际金价").with_label("国际"),
     ]
 }
 
-/// 0.1.2 及更早版本写入的示例组合；升级时整体替换成新示例。
-fn legacy_seed() -> Vec<WatchItem> {
-    vec![
-        WatchItem::new(Market::Cn, "600519", "贵州茅台"),
-        WatchItem::new(Market::Hk, "00700", "腾讯控股"),
-        WatchItem::new(Market::Us, "AAPL", "苹果"),
-        WatchItem::new(Market::Pm, "XAU", "伦敦金"),
+/// 更早版本写入的示例组合；升级时整体替换成新示例。
+fn legacy_seeds() -> [Vec<WatchItem>; 2] {
+    [
+        // 0.1.2 及更早：四市场各一只。
+        vec![
+            WatchItem::new(Market::Cn, "600519", "贵州茅台"),
+            WatchItem::new(Market::Hk, "00700", "腾讯控股"),
+            WatchItem::new(Market::Us, "AAPL", "苹果"),
+            WatchItem::new(Market::Pm, "XAU", "伦敦金"),
+        ],
+        // 0.0.1 早期：三只，大盘金价曾是伦敦金。
+        vec![
+            WatchItem::new(Market::Cn, "000001", "上证指数").with_label("上证"),
+            WatchItem::new(Market::Pm, "XAU", "大盘金价").with_label("金价"),
+            WatchItem::new(Market::Cn, "600036", "招商银行").with_label("招行"),
+        ],
     ]
 }
 
 fn is_legacy_seed(items: &[WatchItem]) -> bool {
-    items == legacy_seed().as_slice()
+    legacy_seeds().iter().any(|seed| items == seed.as_slice())
 }
 
 pub fn to_json(items: &[WatchItem]) -> String {
@@ -178,10 +188,11 @@ mod tests {
         let items = parse(raw).expect("legacy seed");
         assert!(is_legacy_seed(&items), "旧示例应被识别");
         let fresh = seed();
-        assert_eq!(fresh.len(), 3);
+        assert_eq!(fresh.len(), 4);
         assert_eq!(fresh[0].symbol, "000001");
-        assert_eq!(fresh[1].symbol, "XAU");
+        assert_eq!(fresh[1].symbol, "AU9999");
         assert_eq!(fresh[2].symbol, "600036");
+        assert_eq!(fresh[3].symbol, "XAU");
     }
 
     #[test]

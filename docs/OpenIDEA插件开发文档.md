@@ -74,7 +74,7 @@ openidea-plugin pack . --key ~/secrets/iewiewiew.key --publisher iewiewiew
 
 ```bash
 shasum -a 256 iewiewiew.stock-market-0.0.1.oiplugin
-# 5aa3135281bcce0e7df6bb396e570394f4d6886933ab0e153840e4599fe022f1（0.0.1）
+# b78e9e33ce1e88134264693f59766d9889125f3096df4424ace9a2caa5f3a4cc（0.0.1）
 ```
 
 安装：**Settings › Plugins › ⚙ › Install Plugin from Disk** 选择 `.oiplugin`，然后允许同样的能力。
@@ -155,7 +155,7 @@ repository = "https://github.com/iewiewiew/extensions"
 [[versions]]
 version = "0.0.1"
 package = "https://github.com/iewiewiew/extensions/releases/download/v0.0.1/iewiewiew.stock-market-0.0.1.oiplugin"
-sha256 = "5aa3135281bcce0e7df6bb396e570394f4d6886933ab0e153840e4599fe022f1"
+sha256 = "b78e9e33ce1e88134264693f59766d9889125f3096df4424ace9a2caa5f3a4cc"
 ```
 
 - 版本号必须三段 semver（`0.6.0.1` 这类会被 CI 拒）
@@ -220,7 +220,7 @@ PR 描述里写清：插件做什么、每个 `net:` 为什么需要、与已有
 ### 本插件当前状态（0.0.1）
 
 - 发布者 `iewiewiew`，插件 `iewiewiew.stock-market`，包 `iewiewiew.stock-market-0.0.1.oiplugin`
-- SHA-256：`5aa3135281bcce0e7df6bb396e570394f4d6886933ab0e153840e4599fe022f1`
+- SHA-256：`b78e9e33ce1e88134264693f59766d9889125f3096df4424ace9a2caa5f3a4cc`
 - 源码已推送到 `iewiewiew/extensions` 的 `master`；**仓库公开 + Release + registry PR** 三步完成前不会出现在市场
 
 ## 项目目录与代码结构
@@ -287,7 +287,7 @@ curl -sS 'https://push2his.eastmoney.com/api/qt/stock/trends2/get?secid=1.600519
 | `watch.v1` | `{"version":1,"items":[{"market","symbol","name","label?"}]}` |
 | `cache.v1` | `{"fetchedAt","usdCny","quotes":[…]}` |
 
-首次打开会写入三只示例（上证指数 / 大盘金价 / 招商银行）；旧版本的示例组合会在升级时自动替换。导入时跳过示例，直接写入文件内容。
+首次打开会写入四只示例（上证指数 / 大盘金价（沪金99，元/克） / 招商银行 / 国际金价（伦敦金））；旧版本的示例组合会在升级时自动替换。贵金属默认按元/克显示，切回原币看美元/盎司。导入时跳过示例，直接写入文件内容。
 
 
 ## 排错

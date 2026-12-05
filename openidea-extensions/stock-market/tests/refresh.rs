@@ -51,7 +51,7 @@ fn refresh_updates_status_bar_and_cache() {
 
     let notifications = host.notifications();
     assert_eq!(notifications.len(), 1);
-    assert!(notifications[0].body.contains("2/3"), "body: {}", notifications[0].body);
+    assert!(notifications[0].body.contains("2/4"), "body: {}", notifications[0].body);
 }
 
 #[test]

@@ -16,7 +16,7 @@ const view = {
   fetchedAt: "—",
   trading: false,
   usdCny: null,
-  convertPm: false,
+  convertPm: true,
   timer: null,
   failures: 0,
   busy: false,

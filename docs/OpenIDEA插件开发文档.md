@@ -70,7 +70,7 @@ openidea-plugin keygen ~/secrets/iewiewiew.key      # 只执行一次，已存�
 openidea-plugin pack . --key ~/secrets/iewiewiew.key --publisher iewiewiew
 ```
 
-产物：`iewiewiew.stock-market-0.0.1.oiplugin`（当前 263 KiB，`signed by iewiewiew`），SHA-256：
+产物：`iewiewiew.stock-market-0.0.1.oiplugin`（当前 266 KiB，`signed by iewiewiew`），SHA-256：
 
 ```bash
 shasum -a 256 iewiewiew.stock-market-0.0.1.oiplugin
@@ -81,8 +81,147 @@ shasum -a 256 iewiewiew.stock-market-0.0.1.oiplugin
 
 - 升级：改 `plugin.toml` 的 `version` 与 `change-notes` 后重新 `pack`；用同一把私钥签名，用户不会被要求重新确认签名者。
 - 换机：拷贝源码目录后 `link`，或携带 `.oiplugin` 与私钥重签。
-- 本插件不入市场，因此没有自动更新；`Settings › Plugins` 里的更新提示对它不生效。
+- 本地分发的包没有自动更新；上架市场后由 IDE 每日检查更新（见下一节）。
 
+
+
+## 发布到插件市场
+
+市场（Settings › Plugins › Available）的内容来自中央 registry 仓库 [`l0ng-ai/openidea-plugins`](https://github.com/l0ng-ai/openidea-plugins)：它只登记“谁发布了什么版本、包在哪、SHA-256 是多少”，包本身放在你自己的 GitHub Release 里。
+
+### 前提
+
+| 条件 | 本仓库现状 |
+|---|---|
+| 源码仓库公开、带开源许可 | 需要把 `iewiewiew/extensions` 设为 public；MIT LICENSE 已放在仓库根与插件目录 |
+| 包由公开源码构建 | `openidea-plugin pack` 直接产物，未手改包内文件 |
+| README 说明每个 `net:` / 高危能力用途 | 插件 README 的「为什么需要这些能力」 |
+| 清单可上架 | `homepage` 指向公开仓库；`engines.openidea` 收窄到组件实际 API（`^1.18`）；版本为三段 semver |
+| 发布者身份 | 插件 id 前缀 `iewiewiew`；私钥 `~/secrets/iewiewiew.key` 只留本机 |
+
+首次发布是**新发布者 + 新插件**双审：维护者会看源码、能力申请与包内容。
+
+### 一、每次发版的检查清单
+
+```bash
+cd openidea-extensions/stock-market
+cargo test
+openidea-plugin build          # 内含 check，必须 ok
+openidea-plugin pack . --key ~/secrets/iewiewiew.key --publisher iewiewiew
+shasum -a 256 iewiewiew.stock-market-<version>.oiplugin
+```
+
+- `plugin.toml`：`version` 递增、`change-notes` 写清新能力（新增能力会触发用户重新授权）
+- `homepage` 指向公开仓库；`engines.openidea` 不要低于组件实际 API
+- 包体积控制在 600 KiB 以内（当前 wasm ~495 KiB，包 ~266 KiB）
+
+### 二、发 GitHub Release（包必须从这里下载）
+
+```bash
+gh auth login                 # 首次；或 export GH_TOKEN=<有 repo 权限的 PAT>
+cd ~/workspace/my-project/extensions
+gh release create v0.0.1 openidea-extensions/stock-market/iewiewiew.stock-market-0.0.1.oiplugin \
+  --target master --title "股市行情 0.0.1" \
+  --notes "首个公开版本：行情窗、状态栏、分时/K 线、贵金属换算、四市场自选互导。"
+```
+
+发布后先确认资产可匿名下载（registry CI 会直接 GET 它）：
+
+```bash
+curl -sI https://github.com/iewiewiew/extensions/releases/download/v0.0.1/iewiewiew.stock-market-0.0.1.oiplugin | head -1
+# 期望 HTTP/2 302 或 200；404 说明仓库还私有或资产名不对
+```
+
+### 三、注册发布者（仅首次）
+
+在 registry 仓库新增 `publishers/iewiewiew.toml`：
+
+```toml
+name = "iewiewiew"
+owners = ["iewiewiew"]                  # 允许修改这些条目的 GitHub 账号
+keys = ["MxiI14nJEZZR6TyYLmB6dilfQ2KztDm6lYcC1l44Ghw="]   # keygen 打印的公钥
+revoked-keys = []
+```
+
+公钥来自 `openidea-plugin keygen ~/secrets/iewiewiew.key` 的输出；私钥永远不进仓库、不进 CI。
+
+### 四、登记插件版本
+
+新增 `plugins/iewiewiew.stock-market.toml`：
+
+```toml
+repository = "https://github.com/iewiewiew/extensions"
+
+[[versions]]
+version = "0.0.1"
+package = "https://github.com/iewiewiew/extensions/releases/download/v0.0.1/iewiewiew.stock-market-0.0.1.oiplugin"
+sha256 = "5aa3135281bcce0e7df6bb396e570394f4d6886933ab0e153840e4599fe022f1"
+```
+
+- 版本号必须三段 semver（`0.6.0.1` 这类会被 CI 拒）
+- 以后的版本**追加**新的 `[[versions]]`，保留旧的：不同 IDE 版本会挑能加载的最新版
+- 索引只保留每个 API 需求的最新一版；不再需要的旧表可以删
+- 可选 `suggest = ["pom.xml", …]`（最多 8 个项目文件），市场会在匹配项目里推荐该插件
+
+### 五、向 registry 提 PR
+
+```bash
+gh repo fork l0ng-ai/openidea-plugins --clone=true
+cd openidea-plugins
+git checkout -b add-iewiewiew-stock-market
+mkdir -p publishers plugins
+cp /tmp/openidea-registry-pr/publishers/iewiewiew.toml publishers/
+cp /tmp/openidea-registry-pr/plugins/iewiewiew.stock-market.toml plugins/
+git add publishers/iewiewiew.toml plugins/iewiewiew.stock-market.toml
+git commit -m "Add publisher iewiewiew and plugin iewiewiew.stock-market 0.0.1"
+git push -u origin add-iewiewiew-stock-market
+gh pr create --repo l0ng-ai/openidea-plugins --base main \
+  --title "Add iewiewiew.stock-market 0.0.1" \
+  --body-file /tmp/openidea-registry-pr/PR_BODY.md
+```
+
+PR 描述里写清：插件做什么、每个 `net:` 为什么需要、与已有 `absolutelyzero.stock-ticker` 的差异（四市场、与三端自选互通、状态栏、K 线）。
+
+### 六、CI 会检查什么
+
+- 下载 `package` 并校验 `sha256`
+- 用**最新 OpenIDEA release** 跑 `openidea-plugin check`（manifest、贡献点、组件导出、`engines`）
+- 用 `publishers/iewiewiew.toml` 的公钥验证包签名，并检查 id 前缀与发布者一致
+- 源码仓库公开、许可证、包内无混淆/压缩代码
+- 合并后生成 `index.json`，**一小时内**同步到市场
+
+### 七、合并之后
+
+- 用户在 Settings › Plugins › Available 搜索安装；IDE 每日检查更新，`Update All` 升级
+- 更新不索取新能力时沿用原有授权；新增能力会显示 **Needs permission**，需再次允许
+- 插件详情里的仓库链接就是 manifest 的 `homepage`
+
+### 八、维护规则
+
+| 规则 | 说明 |
+|---|---|
+| 每日回归 | CI 每天用最新 IDE 校验所有插件；失败会开 issue |
+| 30 天期限 | 报出的问题 30 天内没有修复版本就下架（已安装的仍可用） |
+| 密钥轮换 | 新钥先加入 `keys`，用 `openidea-plugin endorse` 让旧钥背书，用户升级不换签名者 |
+| 密钥丢失/被盗 | 申请吊销（`revoked-keys` / `revoked.toml`），用户需重新确认新密钥 |
+| 安全/恶意问题 | 维护者可吊销版本，安装过的会被禁用 |
+
+### 常见失败对照
+
+| 现象 | 原因 |
+|---|---|
+| CI 下载资产 404 | 仓库还是私有，或 Release 资产名/标签拼错 |
+| sha256 不匹配 | 资产被替换过，或 `plugins/*.toml` 里填的是旧包哈希 |
+| `engines` 校验失败 | manifest 的 API 要求与组件实际 API 不一致（收窄到 `^1.18` 这类） |
+| 版本被拒 | 用了两段或四段版本号，必须 `x.y.z` |
+| 签名校验失败 | 包不是用 `publishers` 里那把公钥对应的私钥签的，或 id 前缀不是发布者 |
+| 审核要求补充 | README 没逐项解释 `net:` / 高危能力，或与已有插件重叠说明不足 |
+
+### 本插件当前状态（0.0.1）
+
+- 发布者 `iewiewiew`，插件 `iewiewiew.stock-market`，包 `iewiewiew.stock-market-0.0.1.oiplugin`
+- SHA-256：`5aa3135281bcce0e7df6bb396e570394f4d6886933ab0e153840e4599fe022f1`
+- 源码已推送到 `iewiewiew/extensions` 的 `master`；**仓库公开 + Release + registry PR** 三步完成前不会出现在市场
 
 ## 项目目录与代码结构
 

@@ -94,12 +94,12 @@ pub fn parse(market: Market, symbol: &str, sina_code: &str, payload: &str) -> Op
             let clock = text(&fields, 31);
             let time = format!("{date} {clock}").trim().to_string();
             if is_cn_index(sina_code) {
-                // 指数字段：现价、昨收、今开、最高、最低。
+                // 指数与 A 股相同：今开、昨收、现价、最高、最低。
                 build(
                     text(&fields, 0),
-                    num(&fields, 1, 0.0),
-                    num(&fields, 2, 0.0),
                     num(&fields, 3, 0.0),
+                    num(&fields, 2, 0.0),
+                    num(&fields, 1, 0.0),
                     num(&fields, 4, 0.0),
                     num(&fields, 5, 0.0),
                     num(&fields, 8, 0.0),
@@ -297,9 +297,19 @@ mod tests {
     fn parses_cn_index_layout() {
         let q = quote_for("sh000001");
         assert_eq!(q.name, "上证指数");
-        assert!((q.price - 3685.622).abs() < 0.001);
+        assert!((q.price - 3641.1724).abs() < 0.001);
         assert!((q.prev_close - 3664.0214).abs() < 0.001);
-        assert!((q.open - 3641.1724).abs() < 0.001);
+        assert!((q.open - 3685.622).abs() < 0.001);
+    }
+
+    #[test]
+    fn sse_index_uses_current_price_not_open() {
+        let q = parse(
+            Market::Cn, "000001", "sh000001",
+            "上证指数,3600.0986,3600.6209,3639.5948,3640.0,3599.0",
+        ).unwrap();
+        assert_eq!(format!("{:.2}", q.price), "3639.59");
+        assert_eq!(format!("{:+.2}%", q.change_pct), "+1.08%");
     }
 
     #[test]

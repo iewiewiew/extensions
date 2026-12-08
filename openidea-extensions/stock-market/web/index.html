@@ -4,12 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>自选行情</title>
-    <link rel="stylesheet" href="style.css?v=7" />
+    <link rel="stylesheet" href="style.css?v=8" />
   </head>
   <body>
     <header class="bar">
-      <h1>自选行情</h1>
-      <span class="state" id="state">加载中…</span>
       <span class="tools">
         <button type="button" id="refresh" title="立即刷新">刷新</button>
         <button type="button" id="remove" title="删除选中行">删除</button>
@@ -25,11 +23,12 @@
       <button type="button" id="search">搜索</button>
     </div>
     <div class="results" id="results" hidden></div>
+    <div class="state" id="state" role="status" hidden></div>
 
     <table aria-label="自选股行情">
       <thead>
         <tr>
-          <th scope="col">名称 / 代码</th>
+          <th scope="col">名称</th>
           <th scope="col" data-sort="price">现价</th>
           <th scope="col" data-sort="pct">涨跌幅</th>
           <th scope="col">涨跌额</th>
@@ -67,6 +66,6 @@
       <span>来源：新浪财经</span>
     </footer>
 
-    <script src="app.js?v=8"></script>
+    <script src="app.js?v=11"></script>
   </body>
 </html>

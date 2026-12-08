@@ -151,12 +151,6 @@ td:nth-child(n + 2) {
   white-space: nowrap;
 }
 
-.instrument .code {
-  display: block;
-  font-size: 11px;
-  color: var(--openidea-fg-muted, #6e7781);
-}
-
 thead th {
   color: var(--openidea-fg-muted, #6e7781);
   font-weight: 500;

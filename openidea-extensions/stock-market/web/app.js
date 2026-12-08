@@ -13,7 +13,6 @@ const view = {
   sort: { column: null, direction: 1 },
   selected: null,
   config: { refreshInterval: 15, autoRefresh: true, defaultMarket: "CN" },
-  fetchedAt: "—",
   trading: false,
   usdCny: null,
   convertPm: true,
@@ -32,7 +31,9 @@ function post(payload) {
 }
 
 function setState(text) {
-  document.getElementById("state").textContent = text;
+  const state = document.getElementById("state");
+  state.textContent = text;
+  state.hidden = !text;
 }
 
 function quoteKey(row) {
@@ -88,6 +89,24 @@ function changeClass(pct) {
   return value > 0 ? "up" : "down";
 }
 
+function rowTipExtras(row) {
+  const high = Number(row.high);
+  const low = Number(row.low);
+  const previous = Number(row.prevClose);
+  const amplitude = (high - low) / previous * 100;
+  const amount = Number(row.amount);
+  const entries = [];
+  if (low > 0 && high >= low && previous > 0 && Number.isFinite(amplitude)) {
+    entries.push(["振幅", amplitude.toFixed(2) + "%"]);
+  }
+  // 仅展示已确认以人民币元计的 A 股及指数成交额。
+  if (row.market === "CN" && Number.isFinite(amount) && amount > 0) {
+    const [scale, unit] = amount >= 1e8 ? [1e8, "亿元"] : amount >= 1e4 ? [1e4, "万元"] : [1, "元"];
+    entries.push(["成交额", (amount / scale).toFixed(2) + " " + unit]);
+  }
+  return entries;
+}
+
 function showRowTip(row, event) {
   const tip = document.getElementById("row-tip");
   tip.replaceChildren();
@@ -97,6 +116,14 @@ function showRowTip(row, event) {
   head.textContent = (row.name || row.symbol) + " · " + row.symbol;
   tip.appendChild(head);
 
+  if (Number.isFinite(Number(row.price)) && Number(row.price) > 0) {
+    const summary = document.createElement("div");
+    summary.className = changeClass(row.changePct);
+    summary.textContent = [displayPrice(row), row.changePct == null ? "" : fmtPct(row.changePct),
+      row.change == null ? "" : displayChange(row)].filter(Boolean).join("  ·  ");
+    tip.appendChild(summary);
+  }
+
   const grid = document.createElement("div");
   grid.className = "tip-grid";
   const entries = [
@@ -104,14 +131,14 @@ function showRowTip(row, event) {
     ["最低", row.low],
     ["昨收", row.prevClose],
     ["今开", row.open],
-  ];
+  ].map(([label, value]) => [label, numberText(row, value)]).concat(rowTipExtras(row));
   for (const [label, value] of entries) {
     const name = document.createElement("span");
     name.className = "tip-label";
     name.textContent = label;
     const shown = document.createElement("span");
     shown.className = "tip-value";
-    shown.textContent = numberText(row, value);
+    shown.textContent = value;
     grid.appendChild(name);
     grid.appendChild(shown);
   }
@@ -174,11 +201,7 @@ function render() {
     const name = document.createElement("span");
     name.className = "name";
     name.textContent = row.name || row.symbol;
-    const code = document.createElement("span");
-    code.className = "code";
-    code.textContent = row.symbol;
     instrument.appendChild(name);
-    instrument.appendChild(code);
     if (!view.sort.column && rows.length > 1) {
       instrument.classList.add("drag-handle");
       instrument.addEventListener("pointerdown", (event) => startReorder(event, tr));
@@ -212,15 +235,6 @@ function render() {
   pmButton.hidden = !hasPm;
   pmButton.textContent = view.convertPm ? "元/克" : "美元/盎司";
 
-  if (rows.length) {
-    const stale = rows.filter((row) => !Number(row.price)).length;
-    setState(
-      "行情时间 " + view.fetchedAt + (stale ? " · " + stale + " 只暂无价格" : "") +
-        (view.trading ? "" : " · 非交易时段")
-    );
-  } else {
-    setState("还没有自选股");
-  }
   document.getElementById("trading").textContent = view.trading ? "交易时段" : "非交易时段";
 }
 
@@ -319,7 +333,6 @@ function renderResults(items) {
 function applySnapshot(snapshot) {
   view.config = Object.assign({}, view.config, snapshot.config || {});
   view.trading = Boolean(snapshot.trading);
-  view.fetchedAt = snapshot.fetchedAt || "—";
   view.usdCny = typeof snapshot.usdCny === "number" ? snapshot.usdCny : null;
   view.watchlist = snapshot.watchlist || [];
   view.quotes = snapshot.quotes || [];
@@ -337,7 +350,7 @@ function applySnapshot(snapshot) {
   }
   render();
   if (snapshot.error) setState(snapshot.error);
-  else if (snapshot.notice) setState(snapshot.notice);
+  else setState(snapshot.notice || "");
   scheduleRefresh();
   if (view.chart.reloadAfterRefresh && !document.getElementById("chart-pane").hidden) {
     view.chart.reloadAfterRefresh = false;

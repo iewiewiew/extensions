@@ -2,7 +2,7 @@
 
 在 OpenIDEA 里盯盘：右侧「行情」工具窗展示 A 股、港股、美股与贵金属自选，底部状态栏显示首条自选摘要；自选股 JSON 与 Chrome / VSCode / IDEA 三端互导。
 
-> 状态：**已准备好上架**。版本 0.0.1，需要 OpenIDEA 0.1.55+（插件 API 1.18）。
+> 版本 0.0.2，需要 OpenIDEA 0.1.55+（插件 API 1.18）。
 
 ## 功能
 
@@ -20,6 +20,10 @@
 | 贵金属换算 | 美元/盎司 ⇄ 元/克（新浪 USDCNY 实时汇率，默认按元/克显示，可一键切回原币） | ✅ |
 
 ![](static/image/stock-market.png)
+
+底部不支持换行和颜色，只能宿主 OpenIDEA 调整
+
+![](static/image/stock-market2.png)
 
 ## 使用
 
